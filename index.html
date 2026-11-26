@@ -147,7 +147,7 @@
         .xv-slat-1 { stroke: var(--text-muted); }
         .xv-slat-2 { stroke: var(--text-sub); }
         .xv-slat-3 { stroke: var(--text-main); }
-        .xv-frame-hover-rig { transform-origin: 16px 12px; transition: transform 0.65s var(--ease-out); }
+        .xv-frame-hover-rig { transform-origin: 16px 12px; transition: transform 0.65s var(--ease-out), opacity 0.45s var(--ease-silky); }
         .xv-frame-anim-group { transform-origin: 16px 12px; transform: scale(0.05, 0); opacity: 0; }
         .xv-frame-rect {
             stroke: var(--text-main); stroke-width: 1.2; fill: rgba(10, 10, 10, 0.01);
@@ -201,6 +201,29 @@
         .header-logo:hover .xv-wordmark { transform: translateX(2.5px); }
         .header-logo:hover .xv-char { transition-delay: calc(var(--i) * 0.025s); margin-right: 1.2px; }
 
+        /* 页面切换退场：建筑画框合拢 + 切片涟漪收起 + 字标上滑（保留内层呼吸动画，零跳变） */
+        body.logo-stage-exit .header-logo { pointer-events: none; }
+        body.logo-stage-exit .header-logo .xv-frame-hover-rig {
+            transform: scale(0.06, 0.72);
+            opacity: 0;
+            transition: transform 0.48s var(--ease-curtain) 0.04s, opacity 0.38s ease 0.10s;
+        }
+        body.logo-stage-exit .header-logo .xv-slat-wrap {
+            transform: scaleY(0);
+            opacity: 0;
+        }
+        body.logo-stage-exit .header-logo .xv-slat-wrap-3 { transition: transform 0.42s var(--ease-curtain) 0.12s, opacity 0.32s ease 0.16s; }
+        body.logo-stage-exit .header-logo .xv-slat-wrap-2 { transition: transform 0.42s var(--ease-curtain) 0.18s, opacity 0.32s ease 0.22s; }
+        body.logo-stage-exit .header-logo .xv-slat-wrap-1 { transition: transform 0.42s var(--ease-curtain) 0.24s, opacity 0.32s ease 0.28s; }
+        body.logo-stage-exit .header-logo .xv-wordmark { transform: translateX(0); }
+        body.logo-stage-exit .header-logo .xv-char {
+            transform: translateY(-115%);
+            opacity: 0;
+            margin-right: 0;
+            transition: transform 0.46s var(--ease-curtain), opacity 0.34s ease;
+            transition-delay: calc(0.06s + var(--i) * 0.035s);
+        }
+
         /* 右侧导航标签 */
         .header-nav { display: flex; gap: 40px; align-items: center; }
         .header-nav a {
@@ -230,6 +253,32 @@
         body.logo-stage-play .header-nav a.active::after { transform: scaleX(1); transform-origin: left center; }
         body.logo-stage-play .header-nav a.active::after { transition: transform 0.65s var(--ease-silky) 0.88s; }
         body.logo-stage-play .header-nav a:hover::after { transition: transform 0.42s var(--ease-silky) 0s; }
+
+        body.logo-stage-exit .header-nav a,
+        body.logo-stage-exit .header-nav a:hover,
+        body.logo-stage-exit .header-nav a.active {
+            opacity: 0;
+            transform: translateY(-10px);
+            pointer-events: none;
+            transition: opacity 0.32s ease calc(0.05s + var(--nav-i, 0) * 0.03s),
+                        transform 0.44s var(--ease-curtain) calc(0.05s + var(--nav-i, 0) * 0.03s);
+        }
+        body.logo-stage-exit .header-nav a::after,
+        body.logo-stage-exit .header-nav a:hover::after,
+        body.logo-stage-exit .header-nav a.active::after {
+            transform: scaleX(0);
+            transform-origin: right center;
+            transition: transform 0.32s var(--ease-curtain) 0s;
+        }
+        body.logo-stage-reset .xv-slat-wrap,
+        body.logo-stage-reset .xv-frame-hover-rig,
+        body.logo-stage-reset .xv-wordmark,
+        body.logo-stage-reset .xv-char,
+        body.logo-stage-reset .header-nav a,
+        body.logo-stage-reset .header-nav a .nav-text,
+        body.logo-stage-reset .header-nav a::after {
+            transition: none !important;
+        }
         
         .menu-btn {
             display: none; flex-direction: column; gap: 6px; background: rgba(255,255,255,0);
@@ -937,7 +986,7 @@
 
     <header class="site-header" id="site-header">
         <!-- 左侧：建筑画框与手风琴切片动态 Logo -->
-        <a href="#" class="header-logo" onclick="switchView('works')" aria-label="XIANG">
+        <a href="#" class="header-logo" onclick="event.preventDefault(); switchView('works')" aria-label="XIANG">
             <svg class="xv-mark" viewBox="0 0 34 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <g class="xv-slat-wrap xv-slat-wrap-1">
                     <line class="xv-slat xv-slat-1" x1="2" y1="5.5" x2="2" y2="18.5" />
@@ -2381,17 +2430,20 @@
             const navMenu = document.getElementById('nav-links');
             const siteHeader = document.getElementById('site-header');
 
+            let isSwitchingView = false;
             window.switchView = (targetId) => {
+                if (isSwitchingView) return;
                 const currentActiveLink = document.querySelector('.nav-link.active');
                 if (currentActiveLink && currentActiveLink.dataset.target === targetId) return; 
 
+                isSwitchingView = true;
                 navLinks.forEach(link => {
                     if (link.dataset.target === targetId) link.classList.add('active');
                     else link.classList.remove('active');
                 });
 
                 transitionCurtain.classList.add('active');
-                document.body.classList.remove('logo-stage-play');
+                document.body.classList.add('logo-stage-exit');
 
                 setTimeout(() => {
                     views.forEach(view => {
@@ -2403,15 +2455,22 @@
                         wakeUpStripEngine();
                     }
 
+                    // 在黑色幕布完全遮罩期间静默复位，确保新页面揭幕时完整播放展开动画
+                    document.body.classList.add('logo-stage-reset');
+                    document.body.classList.remove('logo-stage-play', 'logo-stage-exit');
+                    void siteHeader.offsetWidth;
+                    document.body.classList.remove('logo-stage-reset');
+
                     transitionCurtain.classList.add('done');
                     setTimeout(() => {
                         document.body.classList.add('logo-stage-play');
-                    }, 220);
+                    }, 460);
                     setTimeout(() => {
                         transitionCurtain.classList.add('no-transition');
                         transitionCurtain.classList.remove('active', 'done');
                         void transitionCurtain.offsetWidth;
                         transitionCurtain.classList.remove('no-transition');
+                        isSwitchingView = false;
                     }, 800); 
                 }, 800); 
 
