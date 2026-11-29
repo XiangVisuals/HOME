@@ -65,6 +65,7 @@
             --btn-inv-text: #ffffff;
             --shadow-soft: rgba(0, 0, 0, 0.08);
             --shadow-deep: rgba(0, 0, 0, 0.12);
+            --photo-shadow: 0 28px 64px rgba(0, 0, 0, 0.08);
             --project-accent: #9E4B2B;
             --project-accent-glass: rgba(146, 66, 36, 0.48);
             --font-serif: 'Cinzel', 'Noto Serif SC', serif;
@@ -100,6 +101,7 @@
             --btn-inv-text: #0b0b0c;
             --shadow-soft: rgba(0, 0, 0, 0.42);
             --shadow-deep: rgba(0, 0, 0, 0.62);
+            --photo-shadow: none;
             --project-accent: #D6774E;
             --project-accent-glass: rgba(196, 98, 58, 0.42);
         }
@@ -434,7 +436,7 @@
         body.site-ready .hero-project-badge { opacity: 1; }
         .hero-main {
             width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; 
-            box-shadow: 0 30px 60px rgba(0,0,0,0.10); transform: scale(1.028) translateY(14px); opacity: 0;
+            box-shadow: var(--photo-shadow); transform: scale(1.028) translateY(14px); opacity: 0;
             transition: transform 1.45s var(--ease-silky), opacity 1.2s var(--ease-silky);
         }
         body.site-ready .hero-main { transform: scale(1) translateY(0); opacity: 1; }
@@ -667,7 +669,7 @@
         .detail-top-bar h2 { font-family: var(--font-serif); font-size: 22px; font-weight: 400; letter-spacing: 1px; color: var(--text-main); }
         .detail-meta { font-size: 10px; letter-spacing: 3px; color: var(--text-sub); text-transform: uppercase; }
         .detail-stage-area { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; margin: 20px 0; min-height: 56vh; }
-        .detail-stage-img { max-width: 86vw; max-height: 64vh; width: auto; height: auto; object-fit: contain; box-shadow: 0 28px 68px rgba(0, 0, 0, 0.08); transform-origin: center center; will-change: transform, opacity; }
+        .detail-stage-img { max-width: 86vw; max-height: 64vh; width: auto; height: auto; object-fit: contain; box-shadow: var(--photo-shadow); transform-origin: center center; will-change: transform, opacity; }
         .detail-filmstrip-bar { display: flex; flex-direction: column; gap: 12px; align-items: center; }
         .detail-filmstrip-counter { font-size: 9px; letter-spacing: 3px; color: var(--text-sub); text-transform: uppercase; opacity: 0; will-change: transform, opacity; }
         .detail-filmstrip-track { display: flex; align-items: center; justify-content: center; gap: 10px; max-width: 100%; overflow-x: auto; padding: 6px 10px; }
@@ -700,7 +702,7 @@
         }
         .zoom-modal.show { opacity: 1; visibility: visible; pointer-events: auto; }
         .zoom-modal img {
-            max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; box-shadow: 0 28px 72px var(--shadow-soft);
+            max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; box-shadow: var(--photo-shadow);
             transform-origin: center center; will-change: transform, opacity;
         }
 
@@ -744,7 +746,7 @@
             height: 70vh;
             overflow: hidden;
             background-color: #12100e;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+            box-shadow: var(--photo-shadow);
             transform: translateZ(0);
             -webkit-transform: translateZ(0);
         }
@@ -1325,7 +1327,7 @@
             overflow: hidden;
             background-color: transparent;
             margin-bottom: 14px;
-            box-shadow: 0 32px 76px rgba(0, 0, 0, 0.08);
+            box-shadow: var(--photo-shadow);
             transform-origin: center center;
             will-change: transform, opacity;
         }
@@ -1762,6 +1764,7 @@
             .contact-grid-stage { display: block !important; opacity: 1 !important; transform: none !important; padding: 10px 5vw 40px; }
             .contact-sheet-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
             .masonry-col { gap: 20px; }
+            .grid-project-badge, .hero-project-badge { display: none !important; }
 
             .about-section { padding: 115px 6vw 70px; }
             .about-grid { grid-template-columns: 1fr; gap: 40px; }
@@ -2094,21 +2097,21 @@
 
                     <div class="psm-spec-grid">
                         <div class="psm-spec-row">
-                            <span class="psm-commission-tag">CLIENT</span>
+                            <span class="psm-commission-tag">委托方</span>
                             <span class="psm-commission-val" id="psm-spec-client">FAREMAG × THE LUXURY COLLECTION</span>
                         </div>
                         <div class="psm-spec-row">
-                            <span class="psm-commission-tag">DATE</span>
-                            <span class="psm-commission-val" id="psm-spec-date">NOVEMBER 2026</span>
+                            <span class="psm-commission-tag">时间</span>
+                            <span class="psm-commission-val" id="psm-spec-date">2026 年 11 月</span>
                         </div>
                         <div class="psm-spec-row">
-                            <span class="psm-commission-tag">LOCATION</span>
-                            <span class="psm-commission-val" id="psm-spec-location">DALIAN, CN</span>
+                            <span class="psm-commission-tag">地点</span>
+                            <span class="psm-commission-val" id="psm-spec-location">中国 · 大连</span>
                         </div>
                     </div>
 
                     <p class="psm-essay" id="psm-essay"></p>
-                    <span class="psm-scroll-cue" id="psm-scroll-cue">SCROLL TO EXPLORE · 11 PLATES</span>
+                    <span class="psm-scroll-cue" id="psm-scroll-cue">向下浏览 · 共 15 张</span>
                 </div>
 
                 <div class="psm-hero-wrap">
@@ -2116,8 +2119,8 @@
                         <img class="psm-hero-img" id="psm-hero-img" alt="Project Cover">
                     </div>
                     <div class="psm-hero-caption">
-                        <span class="plate-idx" id="psm-hero-idx">01 / 09</span>
-                        <span id="psm-hero-cap">COVER · SHIJI STREET IN MOTION</span>
+                        <span class="plate-idx" id="psm-hero-idx">01 / 15</span>
+                        <span id="psm-hero-cap">封面 · 世纪街</span>
                     </div>
                 </div>
             </section>
@@ -2129,9 +2132,9 @@
             <footer class="psm-end-spread">
                 <div class="psm-end-left">
                     <span class="psm-colophon-brand" id="psm-colophon-brand">FAREMAG</span>
-                    <span class="psm-colophon-meta" id="psm-colophon-meta">PHOTOGRAPHY BY XIANG · NOVEMBER 2026 · DALIAN, CN</span>
+                    <span class="psm-colophon-meta" id="psm-colophon-meta">摄影 XIANG · 2026 年 11 月 · 大连</span>
                     <button type="button" class="psm-footer-btn" id="psm-back-btn">
-                        <span>&larr;</span><span>RETURN TO ARCHIVE</span>
+                        <span>&larr;</span><span>返回作品集</span>
                     </button>
                 </div>
 
@@ -2263,12 +2266,6 @@
                         }, 1200);
                     }, { passive: true });
                 }
-
-                aboutPortraitWrap.addEventListener('click', () => {
-                    if (typeof openZoomLightbox === 'function') {
-                        openZoomLightbox(aboutPortraitPos.src, aboutPortraitPos);
-                    }
-                });
             }
 
             /* ==========================================
@@ -2395,10 +2392,10 @@
                     client: 'FAREMAG',
                     publication: 'FAREMAG',
                     partner: 'THE LUXURY COLLECTION',
-                    location: 'DALIAN, CN',
+                    location: '中国 · 大连',
                     year: '2026.11',
-                    dateLabel: 'NOVEMBER 2026',
-                    coverCaption: 'COVER · PASSING TRAM ON SHIJI STREET',
+                    dateLabel: '2026 年 11 月',
+                    coverCaption: '封面 · 世纪街',
                     teaser: '',
                     essay: '',
                     coverUrl: 'https://cllli.oss-cn-beijing.aliyuncs.com/img/new/project/FAREMAG/_L5A0001.jpg',
@@ -2406,71 +2403,71 @@
                         {
                             layout: 'asymmetric',
                             roman: 'I',
-                            chapter: 'DONGGUAN STREET',
+                            chapter: '东关街',
                             plates: [
-                                { src: 'https://cllli.oss-cn-beijing.aliyuncs.com/img/new/project/FAREMAG/2L5A9610.jpg', caption: 'MORNING ARRIVAL' },
-                                { src: 'https://cllli.oss-cn-beijing.aliyuncs.com/img/new/project/FAREMAG/2L5A9618.jpg', caption: 'DEPARTURE ON RAIL' }
+                                { src: 'https://cllli.oss-cn-beijing.aliyuncs.com/img/new/project/FAREMAG/2L5A9610.jpg', caption: '晨雾进站' },
+                                { src: 'https://cllli.oss-cn-beijing.aliyuncs.com/img/new/project/FAREMAG/2L5A9618.jpg', caption: '启程驶离' }
                             ]
                         },
                         {
                             layout: 'solo',
                             roman: 'II',
-                            chapter: 'PASSING MOTION',
+                            chapter: '流动光影',
                             plates: [
-                                { src: 'https://cllli.oss-cn-beijing.aliyuncs.com/img/new/project/FAREMAG/2L5A9907.jpg', caption: 'WINDOW MOTION STUDY' }
+                                { src: 'https://cllli.oss-cn-beijing.aliyuncs.com/img/new/project/FAREMAG/2L5A9907.jpg', caption: '车窗动态' }
                             ]
                         },
                         {
                             layout: 'triptych',
                             roman: 'III',
-                            chapter: 'TIMBER & MECHANICS',
+                            chapter: '木质与机械',
                             plates: [
-                                { src: 'https://cllli.oss-cn-beijing.aliyuncs.com/img/new/project/FAREMAG/_L5A9882.jpg', caption: 'CONTROLS & GAUGES' },
-                                { src: 'https://cllli.oss-cn-beijing.aliyuncs.com/img/new/project/FAREMAG/_L5A9873.jpg', caption: 'ARCHITECTURAL DETAIL' },
-                                { src: 'https://cllli.oss-cn-beijing.aliyuncs.com/img/new/project/FAREMAG/2L5A0093.jpg', caption: 'GOLDEN WINDOW' }
+                                { src: 'https://cllli.oss-cn-beijing.aliyuncs.com/img/new/project/FAREMAG/_L5A9882.jpg', caption: '操控与仪表' },
+                                { src: 'https://cllli.oss-cn-beijing.aliyuncs.com/img/new/project/FAREMAG/_L5A9873.jpg', caption: '建筑细节' },
+                                { src: 'https://cllli.oss-cn-beijing.aliyuncs.com/img/new/project/FAREMAG/2L5A0093.jpg', caption: '金色车窗' }
                             ]
                         },
                         {
                             layout: 'counterpoint',
                             roman: 'IV',
-                            chapter: 'INSIDE THE CARRIAGE',
+                            chapter: '车厢之内',
                             plates: [
-                                { src: 'https://cllli.oss-cn-beijing.aliyuncs.com/img/new/project/FAREMAG/_L5A9810.jpg', caption: 'LIGHT THROUGH THE CABIN' },
-                                { src: 'https://cllli.oss-cn-beijing.aliyuncs.com/img/new/project/FAREMAG/_L5A9875.jpg', caption: 'AMBIENT INTERIOR' }
+                                { src: 'https://cllli.oss-cn-beijing.aliyuncs.com/img/new/project/FAREMAG/_L5A9810.jpg', caption: '车厢视角' },
+                                { src: 'https://cllli.oss-cn-beijing.aliyuncs.com/img/new/project/FAREMAG/_L5A9875.jpg', caption: '静谧内饰' }
                             ]
                         },
                         {
                             layout: 'solo',
                             roman: 'V',
-                            chapter: 'ALONG THE RAIL',
+                            chapter: '沿轨而行',
                             plates: [
-                                { src: 'https://cllli.oss-cn-beijing.aliyuncs.com/img/new/project/FAREMAG/_L5A0009.jpg', caption: 'COASTAL TRACKS' }
+                                { src: 'https://cllli.oss-cn-beijing.aliyuncs.com/img/new/project/FAREMAG/_L5A0009.jpg', caption: '海岸铁轨' }
                             ]
                         },
                         {
                             layout: 'counterpoint',
                             roman: 'VI',
-                            chapter: 'PASSENGERS & LIGHT',
+                            chapter: '光影与行人',
                             plates: [
-                                { src: 'https://cllli.oss-cn-beijing.aliyuncs.com/img/new/project/FAREMAG/_L5A0040.jpg', caption: 'CARRIAGE PASSAGE' },
-                                { src: 'https://cllli.oss-cn-beijing.aliyuncs.com/img/new/project/FAREMAG/2L5A0090.jpg', caption: 'WINDOW SILHOUETTE' }
+                                { src: 'https://cllli.oss-cn-beijing.aliyuncs.com/img/new/project/FAREMAG/_L5A0040.jpg', caption: '车厢穿行' },
+                                { src: 'https://cllli.oss-cn-beijing.aliyuncs.com/img/new/project/FAREMAG/2L5A0090.jpg', caption: '窗畔剪影' }
                             ]
                         },
                         {
                             layout: 'closing',
                             roman: 'VII',
-                            chapter: 'CARRIAGE · MINZHU SQUARE',
+                            chapter: '民主广场',
                             plates: [
-                                { src: 'https://cllli.oss-cn-beijing.aliyuncs.com/img/new/project/FAREMAG/_L5A9866.jpg', caption: 'CARRIAGE FACADE' },
-                                { src: 'https://cllli.oss-cn-beijing.aliyuncs.com/img/new/project/FAREMAG/_L5A9886.jpg', caption: 'MINZHU SQUARE' }
+                                { src: 'https://cllli.oss-cn-beijing.aliyuncs.com/img/new/project/FAREMAG/_L5A9866.jpg', caption: '车厢立面' },
+                                { src: 'https://cllli.oss-cn-beijing.aliyuncs.com/img/new/project/FAREMAG/_L5A9886.jpg', caption: '民主广场' }
                             ]
                         },
                         {
                             layout: 'solo',
                             roman: 'VIII',
-                            chapter: 'DALIAN TRAM 201',
+                            chapter: '尾声',
                             plates: [
-                                { src: 'https://cllli.oss-cn-beijing.aliyuncs.com/img/new/project/FAREMAG/2L5A0102.jpg', caption: 'FINAL FRAME' }
+                                { src: 'https://cllli.oss-cn-beijing.aliyuncs.com/img/new/project/FAREMAG/2L5A0102.jpg', caption: '终章' }
                             ]
                         }
                     ]
@@ -2705,10 +2702,6 @@
                         cursor.classList.add('hovering-strip');
                         cursor.classList.remove('hovering');
                         cursorLabel.textContent = e.target.closest('.grid-card').dataset.storyId ? 'STORY' : 'OPEN';
-                    } else if (e.target.closest('#about-portrait-wrapper')) {
-                        cursor.classList.add('hovering-strip');
-                        cursor.classList.remove('hovering');
-                        cursorLabel.textContent = 'ZOOM';
                     } else if (e.target.closest('.psm-plate-img-box, #psm-hero-stage')) {
                         cursor.classList.add('hovering-strip');
                         cursor.classList.remove('hovering');
@@ -2727,16 +2720,19 @@
                             cursor.classList.add('hovering-inverse');
                         }
                     }
+                    if (e.target.closest('#about-portrait-wrapper')) {
+                        cursor.classList.add('hovering-inverse');
+                    }
                 });
                 
                 document.addEventListener('mouseout', (e) => {
-                    if (e.target.closest('.strip-slice, .grid-card, #about-portrait-wrapper, .psm-plate-img-box, #psm-hero-stage, #hero-wrapper')) {
+                    if (e.target.closest('.strip-slice, .grid-card, .psm-plate-img-box, #psm-hero-stage, #hero-wrapper')) {
                         cursor.classList.remove('hovering-strip');
                     }
                     if (e.target.closest('a, button, .filmstrip-thumb, .detail-stage-img')) { 
                         cursor.classList.remove('hovering'); 
                     }
-                    if (e.target.closest('#hero-wrapper')) {
+                    if (e.target.closest('#hero-wrapper, #about-portrait-wrapper')) {
                         cursor.classList.remove('hovering-inverse');
                     }
                 });
@@ -3828,7 +3824,7 @@
                 const totalStr = String(allImgs.length).padStart(2, '0');
 
                 const brandLine = prj.partner ? `${prj.publication} × ${prj.partner}` : prj.publication;
-                psmEyebrow.textContent = `NO. ${prj.code} · ${prj.enTitle.toUpperCase()}`;
+                psmEyebrow.textContent = `NO. ${prj.code} · ${prj.cnTitle}`;
                 if (psmMastheadClient) psmMastheadClient.textContent = brandLine;
                 if (psmIssueKicker) psmIssueKicker.textContent = `${prj.dateLabel} · ${prj.location}`;
                 psmTitleEn.textContent = prj.enTitle;
@@ -3840,9 +3836,9 @@
                     psmEssay.textContent = prj.essay || '';
                     psmEssay.style.display = prj.essay ? '' : 'none';
                 }
-                if (psmScrollCue) psmScrollCue.textContent = `SCROLL TO EXPLORE · ${totalStr} PLATES`;
+                if (psmScrollCue) psmScrollCue.textContent = `向下浏览 · 共 ${totalStr} 张`;
                 if (psmColophonBrand) psmColophonBrand.textContent = brandLine;
-                if (psmColophonMeta) psmColophonMeta.textContent = `PHOTOGRAPHY BY XIANG · ${prj.dateLabel} · ${prj.location}`;
+                if (psmColophonMeta) psmColophonMeta.textContent = `摄影 XIANG · ${prj.dateLabel} · ${prj.location}`;
                 const targetHeroUrl = getSafariSafeUrl(prj.coverUrl, 1800);
                 const srcReady = Boolean(sourceImgEl && sourceImgEl.complete && sourceImgEl.naturalWidth > 0);
                 if (srcReady) {
@@ -4110,45 +4106,45 @@
                 psmModal.setAttribute('aria-hidden', 'true');
 
                 if (typeof psmModal.animate === 'function') {
-                    if (psmTopMeta) {
-                        psmTopMeta.animate([
-                            { opacity: 1, transform: 'translate3d(0, 0, 0)' },
-                            { opacity: 0, transform: 'translate3d(0, -10px, 0)' }
-                        ], { duration: 420, easing: SILKY_EASE, fill: 'forwards' });
-                    }
-                    if (psmCloseBtn && !isMobileView()) {
-                        psmCloseBtn.animate([
-                            { opacity: 1, transform: 'translate3d(0, 0, 0)' },
-                            { opacity: 0, transform: 'translate3d(0, -10px, 0)' }
-                        ], { duration: 400, easing: SILKY_EASE, fill: 'forwards' });
-                    }
-                    if (psmOpeningLeft) {
-                        psmOpeningLeft.animate([
-                            { opacity: 1, transform: 'translate3d(0, 0, 0)' },
-                            { opacity: 0, transform: 'translate3d(0, 16px, 0)' }
-                        ], { duration: 420, easing: SILKY_EASE, fill: 'forwards' });
-                    }
-                    if (psmHeroCaption) {
-                        psmHeroCaption.animate([
-                            { opacity: 1, transform: 'translate3d(0, 0, 0)' },
-                            { opacity: 0, transform: 'translate3d(0, 10px, 0)' }
-                        ], { duration: 360, easing: SILKY_EASE, fill: 'forwards' });
-                    }
-                    if (psmSequence) {
-                        psmSequence.animate([
-                            { opacity: 1 },
-                            { opacity: 0 }
-                        ], { duration: 380, easing: SILKY_EASE, fill: 'forwards' });
-                    }
-                    if (psmEndSpread) {
-                        psmEndSpread.animate([
-                            { opacity: 1, transform: 'translate3d(0, 0, 0)' },
-                            { opacity: 0, transform: 'translate3d(0, 14px, 0)' }
-                        ], { duration: 380, easing: SILKY_EASE, fill: 'forwards' });
-                    }
-
                     let finishAnim;
                     if (canReturnFlip) {
+                        if (psmTopMeta) {
+                            psmTopMeta.animate([
+                                { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+                                { opacity: 0, transform: 'translate3d(0, -10px, 0)' }
+                            ], { duration: 420, easing: SILKY_EASE, fill: 'forwards' });
+                        }
+                        if (psmCloseBtn && !isMobileView()) {
+                            psmCloseBtn.animate([
+                                { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+                                { opacity: 0, transform: 'translate3d(0, -10px, 0)' }
+                            ], { duration: 400, easing: SILKY_EASE, fill: 'forwards' });
+                        }
+                        if (psmOpeningLeft) {
+                            psmOpeningLeft.animate([
+                                { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+                                { opacity: 0, transform: 'translate3d(0, 16px, 0)' }
+                            ], { duration: 420, easing: SILKY_EASE, fill: 'forwards' });
+                        }
+                        if (psmHeroCaption) {
+                            psmHeroCaption.animate([
+                                { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+                                { opacity: 0, transform: 'translate3d(0, 10px, 0)' }
+                            ], { duration: 360, easing: SILKY_EASE, fill: 'forwards' });
+                        }
+                        if (psmSequence) {
+                            psmSequence.animate([
+                                { opacity: 1 },
+                                { opacity: 0 }
+                            ], { duration: 380, easing: SILKY_EASE, fill: 'forwards' });
+                        }
+                        if (psmEndSpread) {
+                            psmEndSpread.animate([
+                                { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+                                { opacity: 0, transform: 'translate3d(0, 14px, 0)' }
+                            ], { duration: 380, easing: SILKY_EASE, fill: 'forwards' });
+                        }
+
                         if (srcEl) srcEl.style.visibility = 'hidden';
                         if (srcBadge) {
                             cancelAnims(srcBadge);
@@ -4169,10 +4165,11 @@
                             { transform: `translate3d(${backDx.toFixed(1)}px, ${backDy.toFixed(1)}px, 0) scale(${backScale.toFixed(4)})`, opacity: 1 }
                         ], { duration: 740, easing: SILKY_EASE, fill: 'forwards' });
                     } else {
+                        // 移动端与长文滚屏后关闭：整页作为单一实体轻盈下滑淡出，杜绝子元素二次叠加淡出与错位
                         finishAnim = psmModal.animate([
                             { opacity: 1, transform: 'translate3d(0, 0, 0)' },
-                            { opacity: 0, transform: 'translate3d(0, 26px, 0)' }
-                        ], { duration: isMobileView() ? 460 : 660, easing: SILKY_EASE, fill: 'forwards' });
+                            { opacity: 0, transform: `translate3d(0, ${isMobileView() ? 44 : 28}px, 0)` }
+                        ], { duration: isMobileView() ? 440 : 620, easing: SILKY_EASE, fill: 'forwards' });
                     }
 
                     finishAnim.onfinish = () => {
@@ -4590,25 +4587,33 @@
                 }
 
                 if (typeof detailModal.animate === 'function') {
-                    [detailHeaderBlock, detailFilmstripCounter, desktopCloseBtn].forEach(el => {
-                        if (el) {
-                            el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease-out', fill: 'forwards' });
-                        }
-                    });
+                    let fadeOut;
+                    if (isMobileView()) {
+                        fadeOut = detailModal.animate([
+                            { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+                            { opacity: 0, transform: 'translate3d(0, 38px, 0)' }
+                        ], { duration: 420, easing: SILKY_EASE, fill: 'forwards' });
+                    } else {
+                        [detailHeaderBlock, detailFilmstripCounter, desktopCloseBtn].forEach(el => {
+                            if (el) {
+                                el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease-out', fill: 'forwards' });
+                            }
+                        });
 
-                    Array.from(detailFilmstripTrack.children).forEach((thumb) => {
-                        thumb.animate([{ opacity: 0.5 }, { opacity: 0 }], { duration: 240, easing: 'ease-out', fill: 'forwards' });
-                    });
+                        Array.from(detailFilmstripTrack.children).forEach((thumb) => {
+                            thumb.animate([{ opacity: 0.5 }, { opacity: 0 }], { duration: 240, easing: 'ease-out', fill: 'forwards' });
+                        });
 
-                    detailStageImg.animate([
-                        { transform: 'translate3d(0px, 0px, 0) scale(1)', opacity: 1 },
-                        { transform: `translate3d(${targetDx.toFixed(1)}px, ${targetDy.toFixed(1)}px, 0) scale(${targetScale})`, opacity: 0 }
-                    ], { duration: 540, easing: SILKY_EASE, fill: 'forwards' });
+                        detailStageImg.animate([
+                            { transform: 'translate3d(0px, 0px, 0) scale(1)', opacity: 1 },
+                            { transform: `translate3d(${targetDx.toFixed(1)}px, ${targetDy.toFixed(1)}px, 0) scale(${targetScale})`, opacity: 0 }
+                        ], { duration: 540, easing: SILKY_EASE, fill: 'forwards' });
 
-                    const fadeOut = detailModal.animate([
-                        { opacity: 1 },
-                        { opacity: 0 }
-                    ], { duration: 540, easing: SILKY_EASE, fill: 'forwards' });
+                        fadeOut = detailModal.animate([
+                            { opacity: 1 },
+                            { opacity: 0 }
+                        ], { duration: 540, easing: SILKY_EASE, fill: 'forwards' });
+                    }
 
                     fadeOut.onfinish = () => {
                         if (!isDetailModalOpen) {
@@ -4662,8 +4667,9 @@
                     srcRect && imgRect.width > 30 && imgRect.height > 30 && srcRect.height > 30 &&
                     Math.abs((srcRect.width / srcRect.height) - (imgRect.width / imgRect.height)) < 0.14
                 );
-                // 仅当原图完整处于安全可视区内（未被顶栏或视口边裁切）且宽高比一致时执行 FLIP 归位，避免与顶栏等 UI 冲突
+                // 移动端采用原生轻盈下滑淡出；PC 端仅当原图完整处于安全可视区内且宽高比一致时执行 FLIP 归位
                 const canFlipBack = Boolean(
+                    !isMobileView() &&
                     arMatch &&
                     zoomImg.src !== BLANK_PIXEL &&
                     zoomImg.style.visibility !== 'hidden' &&
