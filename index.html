@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" id="meta-theme-color" content="#ffffff">
     <title>XIANGVISUALS</title>
     <!-- 1. 网站图标 (Favicon) -->
     <link rel="icon" href="https://cllli.oss-cn-beijing.aliyuncs.com/logo/logo.svg" type="image/svg+xml">
@@ -24,15 +25,18 @@
         });
     </script>
 
-    <!-- 零白屏闪烁：首帧前初始化深浅色主题 -->
+    <!-- 零白屏闪烁：首帧前初始化深浅色主题与移动端状态栏配色 -->
     <script>
         (function() {
             try {
                 var saved = localStorage.getItem('xv-theme');
                 var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-                if (saved === 'dark' || (!saved && prefersDark)) {
+                var isDark = saved === 'dark' || (!saved && prefersDark);
+                if (isDark) {
                     document.documentElement.setAttribute('data-theme', 'dark');
                 }
+                var metaTheme = document.getElementById('meta-theme-color');
+                if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0b0b0c' : '#ffffff');
             } catch (e) {}
         })();
     </script>
@@ -66,6 +70,8 @@
             --shadow-soft: rgba(0, 0, 0, 0.08);
             --shadow-deep: rgba(0, 0, 0, 0.12);
             --photo-shadow: 0 28px 64px rgba(0, 0, 0, 0.08);
+            --curtain-bg: #0a0a0a;
+            --loader-grad: linear-gradient(135deg, rgba(10, 10, 10, 0.08) 0%, rgba(10, 10, 10, 0.01) 100%);
             --project-accent: #9E4B2B;
             --project-accent-glass: rgba(146, 66, 36, 0.48);
             --font-serif: 'Cinzel', 'Noto Serif SC', serif;
@@ -102,6 +108,8 @@
             --shadow-soft: rgba(0, 0, 0, 0.42);
             --shadow-deep: rgba(0, 0, 0, 0.62);
             --photo-shadow: none;
+            --curtain-bg: #161618;
+            --loader-grad: linear-gradient(135deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.01) 100%);
             --project-accent: #D6774E;
             --project-accent-glass: rgba(196, 98, 58, 0.42);
         }
@@ -143,16 +151,29 @@
             background-color: var(--border-faint); transform-origin: top center; transform: scaleY(0);
             overflow: hidden; will-change: width, transform, opacity;
         }
+        /* 手动切换深浅色时的轻柔过渡（仅在点击瞬间启用，不影响首屏防闪烁与 FLIP 动画） */
+        html.theme-switching,
+        html.theme-switching body,
+        html.theme-switching .site-header,
+        html.theme-switching .hero-section,
+        html.theme-switching .archive-showcase-section,
+        html.theme-switching .site-footer,
+        html.theme-switching .detail-modal,
+        html.theme-switching .project-story-modal,
+        html.theme-switching .psm-top-meta {
+            transition: background-color 0.36s var(--ease-silky), color 0.36s var(--ease-silky), border-color 0.36s var(--ease-silky) !important;
+        }
+
         .geo-center-inner {
             position: absolute; inset: 4px;
-            background: linear-gradient(135deg, rgba(10, 10, 10, 0.08) 0%, rgba(10, 10, 10, 0.01) 100%);
+            background: var(--loader-grad);
             opacity: 0; will-change: opacity, transform;
         }
 
-        /* 页面过渡动画遮罩 */
+        /* 页面过渡动画遮罩（深浅色模式下始终保持沉稳深色幕布，避免白屏闪烁） */
         #page-transition {
             position: fixed; inset: 0; width: 100%; height: 100%; min-height: 100lvh;
-            background-color: var(--text-main); z-index: 8000;
+            background-color: var(--curtain-bg); z-index: 8000;
             transform: translateY(100%); transition: transform 0.8s var(--ease-curtain);
         }
         #page-transition.active { transform: translateY(0); } 
@@ -220,6 +241,7 @@
         body.logo-stage-exit .theme-toggle-btn { opacity: 0; transform: translate3d(0, -10px, 0); pointer-events: none; transition: opacity 0.32s ease 0.17s, transform 0.44s var(--ease-curtain) 0.17s; }
         body.logo-stage-reset .theme-toggle-btn { transition: none !important; }
         .theme-toggle-btn svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+        .theme-toggle-btn .theme-toggle-label { display: none; }
         .theme-toggle-btn .icon-sun { display: none; }
         .theme-toggle-btn .icon-moon { display: block; }
         html[data-theme="dark"] .theme-toggle-btn .icon-sun { display: block; }
@@ -285,7 +307,7 @@
         .header-logo:hover .xv-slat-wrap-2 { transform: translateX(1px) scaleY(0.82); }
         .header-logo:hover .xv-slat-wrap-3 { transform: translateX(0.4px) scaleY(0.92); }
         .header-logo:hover .xv-frame-hover-rig { transform: scaleX(1.18); }
-        .header-logo:hover .xv-frame-rect { fill: rgba(10, 10, 10, 0.04); }
+        .header-logo:hover .xv-frame-rect { fill: var(--border-faint); }
         .header-logo:hover .xv-diag-1 { opacity: 0.72 !important; }
         .header-logo:hover .xv-diag-2 { stroke-dashoffset: 0; opacity: 0.72; }
         .header-logo:hover .xv-wordmark { transform: translateX(2.5px); }
@@ -907,7 +929,7 @@
             font-size: 14px;
             font-weight: 300;
             line-height: 2.2;
-            color: #444;
+            color: var(--text-body);
             margin-bottom: 60px;
             opacity: 0;
             transform: translate3d(0, 16px, 0);
@@ -952,50 +974,6 @@
             font-size: 13px;
             font-weight: 500;
             color: var(--text-main);
-        }
-        .achieve-item-link {
-            background: none;
-            border: none;
-            padding: 0;
-            text-align: left;
-            font-family: inherit;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            color: inherit;
-        }
-        .achieve-item-link .achieve-text {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            position: relative;
-            width: fit-content;
-            transition: opacity 0.3s ease;
-        }
-        .achieve-item-link .achieve-text::after {
-            content: '';
-            position: absolute;
-            left: 0;
-            bottom: -3px;
-            width: 100%;
-            height: 1px;
-            background: var(--text-main);
-            transform: scaleX(0);
-            transform-origin: right center;
-            transition: transform 0.45s var(--ease-silky);
-        }
-        .achieve-item-link:hover .achieve-text::after {
-            transform: scaleX(1);
-            transform-origin: left center;
-        }
-        .achieve-item-link .achieve-arrow {
-            font-size: 11px;
-            color: var(--text-muted);
-            transition: transform 0.4s var(--ease-out), color 0.3s ease;
-        }
-        .achieve-item-link:hover .achieve-arrow {
-            color: var(--text-main);
-            transform: translate(2px, -2px);
         }
 
         /* 底部一体式灵动邮件横栏 */
@@ -1100,16 +1078,6 @@
         }
         .mail-bar-action.copied {
             color: var(--text-main);
-        }
-
-        /* 共享元素 FLIP 飞行克隆图层 */
-        .project-flip-clone {
-            position: fixed;
-            z-index: 2600;
-            object-fit: cover;
-            pointer-events: none;
-            will-change: left, top, width, height, opacity;
-            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.14);
         }
 
         /* 完整项目展厅模态层 (Art-Book / Fare Magazine Editorial Spread) */
@@ -1724,6 +1692,12 @@
             .header-nav.nav-open { opacity: 1; pointer-events: auto; }
             .header-nav a, body.logo-stage-play .header-nav a { font-size: 16px; opacity: 1; transform: none; }
             .header-nav a .nav-text, body.logo-stage-play .header-nav a .nav-text { transform: none; transition: none; }
+            .theme-toggle-btn, body.logo-stage-play .theme-toggle-btn {
+                width: 44px; height: 44px; padding: 0;
+                opacity: 1; transform: none; color: var(--text-main); transition: none;
+            }
+            .theme-toggle-btn svg { width: 17px; height: 17px; }
+            .theme-toggle-btn .theme-toggle-label { display: none; }
             
             .menu-btn.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
             .menu-btn.active span:nth-child(2) { opacity: 0; }
@@ -1864,6 +1838,7 @@
             <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Toggle Dark Mode" title="切换深浅色模式">
                 <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
                 <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="5"></line><line x1="12" y1="19" x2="12" y2="22"></line><line x1="4.93" y1="4.93" x2="7.05" y2="7.05"></line><line x1="16.95" y1="16.95" x2="19.07" y2="19.07"></line><line x1="2" y1="12" x2="5" y2="12"></line><line x1="19" y1="12" x2="22" y2="12"></line><line x1="4.93" y1="19.07" x2="7.05" y2="16.95"></line><line x1="16.95" y1="7.05" x2="19.07" y2="4.93"></line></svg>
+                <span class="theme-toggle-label" id="theme-toggle-label">深色模式</span>
             </button>
         </nav>
     </header>
@@ -2091,7 +2066,7 @@
             <!-- 首屏非对称杂志跨页（左：排印与叙事 / 右：封面主图舞台） -->
             <section class="psm-opening-spread">
                 <div class="psm-opening-left" id="psm-opening-left">
-                    <span class="psm-issue-kicker" id="psm-issue-kicker">NOVEMBER 2026 · DALIAN, CN</span>
+                    <span class="psm-issue-kicker" id="psm-issue-kicker">NO. 01</span>
                     <h2 class="psm-title-en" id="psm-title-en">Dalian Tram 201</h2>
                     <p class="psm-title-cn" id="psm-title-cn">大连 201 路有轨电车</p>
 
@@ -2138,14 +2113,14 @@
                     </button>
                 </div>
 
-                <button type="button" class="psm-next-feature" id="psm-next-btn">
+                <button type="button" class="psm-next-feature" id="psm-next-btn" style="display: none;">
                     <div class="psm-next-copy">
-                        <span class="psm-next-kicker" id="psm-next-kicker">NEXT FEATURE · NO. 02</span>
-                        <span class="psm-next-title-en" id="psm-next-label">North Norway</span>
-                        <span class="psm-next-title-cn" id="psm-next-cn">极北之地 · 北挪威纪行</span>
+                        <span class="psm-next-kicker" id="psm-next-kicker"></span>
+                        <span class="psm-next-title-en" id="psm-next-label"></span>
+                        <span class="psm-next-title-cn" id="psm-next-cn"></span>
                     </div>
                     <div class="psm-next-thumb">
-                        <img id="psm-next-thumb-img" alt="Next Project">
+                        <img id="psm-next-thumb-img" alt="">
                     </div>
                 </button>
             </footer>
@@ -2459,7 +2434,7 @@
                             chapter: '民主广场',
                             plates: [
                                 { src: 'https://cllli.oss-cn-beijing.aliyuncs.com/img/new/project/FAREMAG/_L5A9866.jpg', caption: '车厢立面' },
-                                { src: 'https://cllli.oss-cn-beijing.aliyuncs.com/img/new/project/FAREMAG/_L5A9886.jpg', caption: '民主广场' }
+                                { src: 'https://cllli.oss-cn-beijing.aliyuncs.com/img/new/project/FAREMAG/_L5A9886.jpg', caption: '终点站视角' }
                             ]
                         },
                         {
@@ -3534,17 +3509,32 @@
             const navMenu = document.getElementById('nav-links');
             const siteHeader = document.getElementById('site-header');
             const themeToggleBtn = document.getElementById('theme-toggle-btn');
+            const themeToggleLabel = document.getElementById('theme-toggle-label');
+            const metaThemeColor = document.getElementById('meta-theme-color');
+            let themeSwitchTimer = null;
+
+            function syncThemeChrome(isDark) {
+                if (metaThemeColor) metaThemeColor.setAttribute('content', isDark ? '#0b0b0c' : '#ffffff');
+                if (themeToggleLabel) themeToggleLabel.textContent = isDark ? '浅色模式' : '深色模式';
+            }
+            syncThemeChrome(document.documentElement.getAttribute('data-theme') === 'dark');
 
             if (themeToggleBtn) {
                 themeToggleBtn.addEventListener('click', () => {
                     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-                    const nextTheme = isDark ? 'light' : 'dark';
-                    if (nextTheme === 'dark') {
+                    const nextDark = !isDark;
+                    clearTimeout(themeSwitchTimer);
+                    document.documentElement.classList.add('theme-switching');
+                    if (nextDark) {
                         document.documentElement.setAttribute('data-theme', 'dark');
                     } else {
                         document.documentElement.removeAttribute('data-theme');
                     }
-                    try { localStorage.setItem('xv-theme', nextTheme); } catch (e) {}
+                    syncThemeChrome(nextDark);
+                    try { localStorage.setItem('xv-theme', nextDark ? 'dark' : 'light'); } catch (e) {}
+                    themeSwitchTimer = setTimeout(() => {
+                        document.documentElement.classList.remove('theme-switching');
+                    }, 380);
                 });
             }
             if (window.matchMedia) {
@@ -3555,6 +3545,7 @@
                     } catch (e) {}
                     if (ev.matches) document.documentElement.setAttribute('data-theme', 'dark');
                     else document.documentElement.removeAttribute('data-theme');
+                    syncThemeChrome(ev.matches);
                 };
                 if (typeof darkMql.addEventListener === 'function') darkMql.addEventListener('change', onSystemThemeChange);
             }
@@ -3623,7 +3614,7 @@
                     }, 800); 
                 }, 800); 
 
-                if(isNavOpen) { isNavOpen = false; menuBtn.classList.remove('active'); navMenu.classList.remove('nav-open'); siteHeader.classList.remove('nav-menu-open'); }
+                if(isNavOpen) { isNavOpen = false; menuBtn.classList.remove('active'); navMenu.classList.remove('nav-open'); siteHeader.classList.remove('nav-menu-open'); document.body.style.overflow = ''; }
             };
 
             navLinks.forEach(link => {
@@ -3826,7 +3817,7 @@
                 const brandLine = prj.partner ? `${prj.publication} × ${prj.partner}` : prj.publication;
                 psmEyebrow.textContent = `NO. ${prj.code} · ${prj.cnTitle}`;
                 if (psmMastheadClient) psmMastheadClient.textContent = brandLine;
-                if (psmIssueKicker) psmIssueKicker.textContent = `${prj.dateLabel} · ${prj.location}`;
+                if (psmIssueKicker) psmIssueKicker.textContent = `NO. ${prj.code}`;
                 psmTitleEn.textContent = prj.enTitle;
                 psmTitleCn.textContent = prj.cnTitle;
                 if (psmSpecClient) psmSpecClient.textContent = brandLine;
@@ -4262,6 +4253,7 @@
                     menuBtn.classList.toggle('active', isNavOpen);
                     navMenu.classList.toggle('nav-open', isNavOpen);
                     siteHeader.classList.toggle('nav-menu-open', isNavOpen);
+                    document.body.style.overflow = isNavOpen ? 'hidden' : '';
                 }
             });
 
@@ -4289,8 +4281,21 @@
 
             function setStageImageSeamless(seriesId, photoIdx, fullUrl, alreadyLoadedSrc = null) {
                 const targetSafeUrl = getSafariSafeUrl(fullUrl, 1500);
-                const desiredSrc = alreadyLoadedSrc || targetSafeUrl;
-                if (detailStageImg.src !== desiredSrc) {
+                if (alreadyLoadedSrc) {
+                    if (detailStageImg.src !== alreadyLoadedSrc) detailStageImg.src = alreadyLoadedSrc;
+                    if (alreadyLoadedSrc !== targetSafeUrl) {
+                        const pre = new Image();
+                        pre.decoding = 'async';
+                        pre.onload = () => {
+                            if (isDetailModalOpen && activeModalSeries && activeModalSeries.id === seriesId && activeModalPhotoIdx === photoIdx) {
+                                detailStageImg.src = targetSafeUrl;
+                            }
+                        };
+                        pre.src = targetSafeUrl;
+                    }
+                    return;
+                }
+                if (detailStageImg.src !== targetSafeUrl) {
                     detailStageImg.src = BLANK_PIXEL;
                     bindSafariSafeImg(detailStageImg, fullUrl, 1500);
                 }
@@ -4476,6 +4481,7 @@
                 });
 
                 isDetailModalOpen = true;
+                detailStageImg.style.transform = '';
                 menuBtn.classList.add('active');
                 siteHeader.classList.add('over-modal');
                 document.body.style.overflow = 'hidden';
@@ -4572,7 +4578,6 @@
                 document.body.classList.remove('modal-viewing');
                 if (!isNavOpen) { menuBtn.classList.remove('active'); }
                 siteHeader.classList.remove('over-modal');
-                document.body.style.overflow = '';
 
                 let targetDx = 0;
                 let targetDy = 18;
@@ -4619,11 +4624,15 @@
                         if (!isDetailModalOpen) {
                             detailModal.classList.remove('show');
                             detailStageImg.src = BLANK_PIXEL;
+                            detailStageImg.style.transform = '';
+                            if (!isProjectStoryOpen && !isZoomModalOpen && !isNavOpen) document.body.style.overflow = '';
                             [detailModal, detailStageImg, detailHeaderBlock, detailFilmstripCounter, desktopCloseBtn].forEach(cancelAnims);
                         }
                     };
                 } else {
                     detailModal.classList.remove('show');
+                    detailStageImg.style.transform = '';
+                    if (!isProjectStoryOpen && !isZoomModalOpen && !isNavOpen) document.body.style.overflow = '';
                 }
             }
 
@@ -4761,12 +4770,24 @@
                         };
                         pre.src = nextUrl;
                     }
-                    else if (isDetailModalOpen && e.key === 'ArrowRight') {
-                        updateModalStagePhoto(activeModalPhotoIdx + 1);
-                        setTimeout(() => { zoomImg.src = detailStageImg.src; }, 190);
-                    } else if (isDetailModalOpen && e.key === 'ArrowLeft') {
-                        updateModalStagePhoto(activeModalPhotoIdx - 1);
-                        setTimeout(() => { zoomImg.src = detailStageImg.src; }, 190);
+                    else if (isDetailModalOpen && activeModalSeries && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+                        updateModalStagePhoto(activeModalPhotoIdx + (e.key === 'ArrowRight' ? 1 : -1));
+                        if (activeZoomSourceEl) { activeZoomSourceEl.style.visibility = ''; activeZoomSourceEl = null; }
+                        const nextUrl = getSafariSafeUrl(activeModalSeries.images[activeModalPhotoIdx], 2200);
+                        const switchToken = ++zoomLoadToken;
+                        const pre = new Image();
+                        pre.decoding = 'async';
+                        pre.onload = () => {
+                            if (switchToken !== zoomLoadToken || !isZoomModalOpen) return;
+                            zoomImg.src = nextUrl;
+                            if (typeof zoomImg.animate === 'function') {
+                                zoomImg.animate([
+                                    { opacity: 0.35, transform: 'scale(0.98)' },
+                                    { opacity: 1, transform: 'scale(1)' }
+                                ], { duration: 360, easing: SILKY_EASE, fill: 'both' });
+                            }
+                        };
+                        pre.src = nextUrl;
                     }
                 } else if (isProjectStoryOpen) {
                     if (e.key === 'Escape') closeProjectStory();
