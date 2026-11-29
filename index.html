@@ -3838,7 +3838,24 @@
                 if (psmScrollCue) psmScrollCue.textContent = `SCROLL TO EXPLORE · ${totalStr} PLATES`;
                 if (psmColophonBrand) psmColophonBrand.textContent = brandLine;
                 if (psmColophonMeta) psmColophonMeta.textContent = `PHOTOGRAPHY BY XIANG · ${prj.dateLabel} · ${prj.location}`;
-                psmHeroImg.src = getSafariSafeUrl(prj.coverUrl, 1800);
+                const targetHeroUrl = getSafariSafeUrl(prj.coverUrl, 1800);
+                const srcReady = Boolean(sourceImgEl && sourceImgEl.complete && sourceImgEl.naturalWidth > 0);
+                if (srcReady) {
+                    const cachedSrc = sourceImgEl.currentSrc || sourceImgEl.src;
+                    psmHeroImg.src = cachedSrc;
+                    if (cachedSrc !== targetHeroUrl) {
+                        const heroPre = new Image();
+                        heroPre.decoding = 'async';
+                        heroPre.onload = () => {
+                            if (isProjectStoryOpen && activeEditorialProject === prj) {
+                                psmHeroImg.src = targetHeroUrl;
+                            }
+                        };
+                        heroPre.src = targetHeroUrl;
+                    }
+                } else {
+                    psmHeroImg.src = targetHeroUrl;
+                }
                 psmHeroImg.alt = prj.cnTitle;
                 if (psmHeroIdx) psmHeroIdx.textContent = `01 / ${totalStr}`;
                 if (psmHeroCap) psmHeroCap.textContent = prj.coverCaption || `${prj.enTitle.toUpperCase()} · COVER`;
@@ -3980,10 +3997,14 @@
                 menuBtn.classList.add('active');
                 siteHeader.classList.add('over-modal');
 
+                psmModal.style.overflowY = '';
                 psmModal.scrollTop = 0;
                 if (psmTopMeta) psmTopMeta.classList.remove('is-scrolled');
+                [psmModal, psmHeroStage, psmHeroCaption, psmTopMeta, psmOpeningLeft, psmSequence, psmEndSpread, psmCloseBtn].forEach(cancelAnims);
                 psmModal.classList.add('show');
                 psmModal.setAttribute('aria-hidden', 'false');
+                // 强制刷新首次显示时的布局树，确保首帧即可精确读取目标坐标并触发 FLIP 动画
+                void psmModal.offsetWidth;
 
                 if (psmPlateObserver) psmPlateObserver.disconnect();
                 psmPlateObserver = new IntersectionObserver((entries) => {
@@ -4012,8 +4033,6 @@
                 }
 
                 if (typeof psmModal.animate === 'function') {
-                    [psmModal, psmHeroStage, psmHeroCaption, psmTopMeta, psmOpeningLeft, psmSequence, psmEndSpread, psmCloseBtn].forEach(cancelAnims);
-
                     psmModal.animate([
                         { opacity: 0 },
                         { opacity: 1 }
@@ -4071,7 +4090,8 @@
                 document.body.classList.remove('modal-viewing', 'psm-viewing');
                 if (!isNavOpen) menuBtn.classList.remove('active');
                 siteHeader.classList.remove('over-modal');
-                document.body.style.overflow = '';
+                // 关闭动画期间锁定内外双层滚动，防止用户快速滑动导致源图与飞行图错位残留
+                psmModal.style.overflowY = 'hidden';
                 psmModal.setAttribute('aria-hidden', 'true');
 
                 const srcEl = activeEditorialSourceImg;
@@ -4153,6 +4173,10 @@
                         if (!isProjectStoryOpen) {
                             if (srcEl) srcEl.style.visibility = '';
                             psmModal.classList.remove('show');
+                            psmModal.style.overflowY = '';
+                            if (!isDetailModalOpen && !isZoomModalOpen) {
+                                document.body.style.overflow = '';
+                            }
                             if (psmTopMeta) psmTopMeta.classList.remove('is-scrolled');
                             [psmModal, psmHeroStage, psmHeroCaption, psmTopMeta, psmOpeningLeft, psmSequence, psmEndSpread, psmCloseBtn].forEach(cancelAnims);
                             if (srcBadge) {
@@ -4176,6 +4200,8 @@
                 } else {
                     if (srcEl) srcEl.style.visibility = '';
                     if (srcBadge) srcBadge.style.visibility = '';
+                    psmModal.style.overflowY = '';
+                    document.body.style.overflow = '';
                     psmModal.classList.remove('show');
                 }
             }
@@ -4617,7 +4643,9 @@
                 if (!isDetailModalOpen && !isProjectStoryOpen) {
                     if (!isNavOpen) menuBtn.classList.remove('active');
                     siteHeader.classList.remove('over-modal');
-                    document.body.style.overflow = '';
+                }
+                if (isProjectStoryOpen && psmModal) {
+                    psmModal.style.overflowY = 'hidden';
                 }
 
                 const srcEl = activeZoomSourceEl;
@@ -4680,6 +4708,8 @@
                             zoomModal.classList.remove('show');
                             zoomImg.src = BLANK_PIXEL;
                             zoomImg.style.visibility = '';
+                            if (isProjectStoryOpen && psmModal) psmModal.style.overflowY = '';
+                            if (!isDetailModalOpen && !isProjectStoryOpen) document.body.style.overflow = '';
                             [zoomModal, zoomImg, desktopZoomClose].forEach(cancelAnims);
                         }
                     };
@@ -4689,6 +4719,8 @@
                     zoomModal.classList.remove('show');
                     zoomImg.src = BLANK_PIXEL;
                     zoomImg.style.visibility = '';
+                    if (isProjectStoryOpen && psmModal) psmModal.style.overflowY = '';
+                    if (!isDetailModalOpen && !isProjectStoryOpen) document.body.style.overflow = '';
                 }
             }
 
