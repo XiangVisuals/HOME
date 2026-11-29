@@ -522,7 +522,7 @@
         }
         .strip-slice {
             position: relative; height: 100%; flex: 0 1 0%; min-width: 0; margin: 0 1px;
-            overflow: hidden; background-color: var(--surface-placeholder); transform: translate3d(0, -100%, 0);
+            overflow: hidden; background-color: var(--surface-placeholder); transform: translate3d(0, -104%, 0); opacity: 0;
         }
         .strip-slice-inner { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
         .strip-slice .slice-media {
@@ -643,7 +643,9 @@
         .grid-card-img-box { position: relative; width: 100%; min-height: 140px; height: auto; overflow: hidden; background: var(--surface-placeholder); line-height: 0; }
         .grid-card-img-box.img-loaded { min-height: 0; background: transparent; }
         .grid-card-img-box img { width: 100%; height: auto; display: block; transition: transform 0.72s var(--ease-silky); -webkit-transform: translateZ(0); }
-        .grid-card:hover .grid-card-img-box img { transform: scale(1.035); }
+        @media (hover: hover) and (pointer: fine) {
+            .grid-card:hover .grid-card-img-box img { transform: scale(1.035); }
+        }
         .grid-card-meta { display: flex; justify-content: space-between; align-items: baseline; font-size: 9px; letter-spacing: 1.5px; color: var(--text-sub); text-transform: uppercase; line-height: 1.4; }
         .grid-card-meta .card-idx { font-weight: 500; color: var(--text-main); }
 
@@ -3310,20 +3312,8 @@
                         continue;
                     }
 
-                    if (frame._lastVisible !== true) {
-                        frame._lastVisible = true;
-                        slice.style.opacity = '1';
-                        slice.style.pointerEvents = 'auto';
-                    }
-
-                    const sidePx = totalSideWeightSum > 0.0001
-                        ? (item.sideWeight / totalSideWeightSum) * totalSideSpace
-                        : (totalSideSpace / M);
-
-                    const targetAccordionW = Math.max(0, item.peak * item.natW + sidePx);
-                    const currentW = uniformSliceW * (1 - morphToAccordion) + targetAccordionW * morphToAccordion;
-
                     let nextTransform = 'translate3d(0, 0%, 0)';
+                    let shouldShowSlice = true;
                     if (cascadePhaseT < 1.0) {
                         const normDist = Math.min(1, item.ad / HALF_WINDOW);
                         const startThreshold = normDist * 0.62;
@@ -3332,11 +3322,27 @@
                             ? Math.max(0, Math.min(1, (cascadePhaseT - startThreshold) / dropDuration))
                             : 0;
                         const easeDrop = 1 - Math.pow(1 - rawDrop, 2.4);
-                        if (easeDrop < 0.998) {
-                            const yOffsetPct = -((1 - easeDrop) * 100);
+                        if (easeDrop <= 0.001) {
+                            shouldShowSlice = false;
+                            nextTransform = 'translate3d(0, -104%, 0)';
+                        } else if (easeDrop < 0.998) {
+                            const yOffsetPct = -((1 - easeDrop) * 104);
                             nextTransform = `translate3d(0, ${yOffsetPct.toFixed(2)}%, 0)`;
                         }
                     }
+
+                    if (frame._lastVisible !== shouldShowSlice) {
+                        frame._lastVisible = shouldShowSlice;
+                        slice.style.opacity = shouldShowSlice ? '1' : '0';
+                        slice.style.pointerEvents = shouldShowSlice ? 'auto' : 'none';
+                    }
+
+                    const sidePx = totalSideWeightSum > 0.0001
+                        ? (item.sideWeight / totalSideWeightSum) * totalSideSpace
+                        : (totalSideSpace / M);
+
+                    const targetAccordionW = Math.max(0, item.peak * item.natW + sidePx);
+                    const currentW = uniformSliceW * (1 - morphToAccordion) + targetAccordionW * morphToAccordion;
 
                     const flexStr = currentW.toFixed(1);
                     if (frame._lastFlex !== flexStr) {
@@ -4090,10 +4096,6 @@
                 document.body.classList.remove('modal-viewing', 'psm-viewing');
                 if (!isNavOpen) menuBtn.classList.remove('active');
                 siteHeader.classList.remove('over-modal');
-                // 关闭动画期间锁定内外双层滚动，防止用户快速滑动导致源图与飞行图错位残留
-                psmModal.style.overflowY = 'hidden';
-                psmModal.setAttribute('aria-hidden', 'true');
-
                 const srcEl = activeEditorialSourceImg;
                 const srcBadge = (srcEl && srcEl.parentElement)
                     ? srcEl.parentElement.querySelector('.strip-project-badge, .grid-project-badge, .hero-project-badge')
@@ -4101,7 +4103,12 @@
                 const srcRect = (srcEl && srcEl.isConnected) ? srcEl.getBoundingClientRect() : null;
                 const srcVisible = srcRect && srcRect.width > 40 && srcRect.bottom > 0 && srcRect.top < window.innerHeight;
                 const heroRect = psmHeroStage.getBoundingClientRect();
-                const canReturnFlip = Boolean(srcVisible && psmModal.scrollTop < 260 && heroRect.width > 40);
+                // 移动端采用原生无缩放轻滑淡出（避免缩回小图产生突兀缩放感），PC 端保留完整 FLIP 归位
+                const canReturnFlip = Boolean(!isMobileView() && srcVisible && psmModal.scrollTop < 260 && heroRect.width > 40);
+
+                // 测量完坐标后再锁定内外双层滚动，防止 iOS Safari 提前重置 scrollTop 导致偏移
+                psmModal.style.overflowY = 'hidden';
+                psmModal.setAttribute('aria-hidden', 'true');
 
                 if (typeof psmModal.animate === 'function') {
                     if (psmTopMeta) {
@@ -4164,9 +4171,9 @@
                         ], { duration: 740, easing: SILKY_EASE, fill: 'forwards' });
                     } else {
                         finishAnim = psmModal.animate([
-                            { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' },
-                            { opacity: 0, transform: 'translate3d(0, 24px, 0) scale(0.988)' }
-                        ], { duration: 700, easing: SILKY_EASE, fill: 'forwards' });
+                            { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+                            { opacity: 0, transform: 'translate3d(0, 26px, 0)' }
+                        ], { duration: isMobileView() ? 460 : 660, easing: SILKY_EASE, fill: 'forwards' });
                     }
 
                     finishAnim.onfinish = () => {
