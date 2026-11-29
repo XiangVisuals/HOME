@@ -1876,7 +1876,7 @@
                         <button class="series-pill active" data-series="all">
                             <span class="pill-num">ALL</span><span>ARCHIVE</span>
                         </button>
-                        <button class="series-pill" data-series="projects">
+                        <button class="series-pill" data-series="projects" style="display: none;">
                             <span class="pill-num">PRJ</span><span>专题项目</span>
                         </button>
                         <button class="series-pill" data-series="0">
@@ -2455,35 +2455,44 @@
                 return list;
             }
 
+            // 专题项目发布总开关（待 201 项目正式上线时改为 true 即可一键完整恢复展示）
+            const SHOW_EDITORIAL_PROJECTS = false;
+            const projectsFilterPill = document.querySelector('#series-filter-bar .series-pill[data-series="projects"]');
+            if (projectsFilterPill) {
+                projectsFilterPill.style.display = SHOW_EDITORIAL_PROJECTS ? '' : 'none';
+            }
+
             const allFrames = [];
             // 将专题项目首图融合进流光切片与瀑布流画廊
-            editorialProjectsDatabase.forEach((prj, idx) => {
-                const totalFrames = getEditorialAllImages(prj).length;
-                allFrames.push({
-                    globalIndex: allFrames.length,
-                    seriesId: 'projects',
-                    seriesCode: `PRJ ${prj.code}`,
-                    isProjectStory: true,
-                    storyId: prj.id,
-                    projectCode: prj.code,
-                    frameCount: totalFrames,
-                    cnTitle: prj.cnTitle,
-                    enTitle: prj.enTitle,
-                    fullTitle: `${prj.cnTitle} / ${prj.enTitle}`,
-                    year: prj.year,
-                    client: prj.client,
-                    location: prj.location,
-                    story: prj.essay,
-                    src: prj.coverUrl,
-                    thumbUrl: prj.coverUrl,
-                    displayUrl: prj.coverUrl,
-                    stageUrl: prj.coverUrl,
-                    idxInSeries: idx,
-                    seriesTotal: editorialProjectsDatabase.length,
-                    aspectRatio: 1.5,
-                    loaded: false
+            if (SHOW_EDITORIAL_PROJECTS) {
+                editorialProjectsDatabase.forEach((prj, idx) => {
+                    const totalFrames = getEditorialAllImages(prj).length;
+                    allFrames.push({
+                        globalIndex: allFrames.length,
+                        seriesId: 'projects',
+                        seriesCode: `PRJ ${prj.code}`,
+                        isProjectStory: true,
+                        storyId: prj.id,
+                        projectCode: prj.code,
+                        frameCount: totalFrames,
+                        cnTitle: prj.cnTitle,
+                        enTitle: prj.enTitle,
+                        fullTitle: `${prj.cnTitle} / ${prj.enTitle}`,
+                        year: prj.year,
+                        client: prj.client,
+                        location: prj.location,
+                        story: prj.essay,
+                        src: prj.coverUrl,
+                        thumbUrl: prj.coverUrl,
+                        displayUrl: prj.coverUrl,
+                        stageUrl: prj.coverUrl,
+                        idxInSeries: idx,
+                        seriesTotal: editorialProjectsDatabase.length,
+                        aspectRatio: 1.5,
+                        loaded: false
+                    });
                 });
-            });
+            }
 
             seriesDatabase.forEach((series) => {
                 series.images.forEach((imgUrl, idxInSeries) => {
@@ -2514,11 +2523,11 @@
             const INITIAL_CENTER = defaultCenterIndex >= 0 ? defaultCenterIndex : 3;
 
             const heroImagesDatabase = [
-                ...editorialProjectsDatabase.map(prj => ({
+                ...(SHOW_EDITORIAL_PROJECTS ? editorialProjectsDatabase.map(prj => ({
                     url: prj.coverUrl,
                     storyId: prj.id,
                     badge: `${prj.year} · ${prj.client}`
-                })),
+                })) : []),
                 { url: "https://cllli.oss-cn-beijing.aliyuncs.com/img/2-2.jpg" },
                 { url: "https://cllli.oss-cn-beijing.aliyuncs.com/img/new/black/IMG_0587.jpg" },
                 { url: "https://cllli.oss-cn-beijing.aliyuncs.com/img/new/black/mmexport1733843016972~2_Original.jpg" },
@@ -3805,6 +3814,7 @@
             }
 
             function openProjectStory(projectId, sourceImgEl = null) {
+                if (!SHOW_EDITORIAL_PROJECTS) return;
                 const prj = editorialProjectsDatabase.find(p => p.id === projectId);
                 if (!prj || !psmModal) return;
 
