@@ -1948,13 +1948,14 @@
             .grid-project-badge, .hero-project-badge { display: none !important; }
 
             .about-monograph { padding: 98px 5vw 64px; gap: 40px; }
-            .about-cinema-frame { aspect-ratio: 16 / 9; }
-            .about-depth-typo { --horizon-from-bottom: 31.8%; }
-            .about-sky-word, .about-water-word { font-size: clamp(44px, 14vw, 72px); gap: 0.14em; }
+            .about-cinema-frame { aspect-ratio: 3 / 4; }
+            .about-depth-typo { --horizon-from-bottom: 26.83%; }
+            .about-sky-word, .about-water-word { font-size: clamp(44px, 13vw, 66px); gap: 0.12em; }
             .about-cinema-frame:hover .sky-char,
             .about-cinema-frame.is-developed .sky-char,
             .about-cinema-frame:hover .water-char,
             .about-cinema-frame.is-developed .water-char { transform: translate3d(calc(var(--spread, 0) * 4px), calc(-4% + 3px), 0) scaleY(1); }
+            .cap-ratio-pc { display: none; }
             .about-editorial-grid { grid-template-columns: 1fr; gap: 36px; }
             .about-left-col { gap: 28px; }
             .about-cred-row { grid-template-columns: 32px 1fr; gap: 12px; padding: 16px 0; }
@@ -2089,9 +2090,6 @@
                         <button class="series-pill active" data-series="all">
                             <span class="pill-num">ALL</span><span>ARCHIVE</span>
                         </button>
-                        <button class="series-pill" data-series="projects">
-                            <span class="pill-num">PRJ</span><span>专题项目</span>
-                        </button>
                         <button class="series-pill" data-series="0">
                             <span class="pill-num">01</span><span>色彩温度</span>
                         </button>
@@ -2222,7 +2220,7 @@
                         <div class="about-aperture-shutter" aria-hidden="true"></div>
                     </div>
                     <figcaption class="about-plate-caption">
-                        <span>2.45:1 · SILVER GELATIN</span>
+                        <span><span class="cap-ratio-pc">2.45:1 · </span>SILVER GELATIN</span>
                         <span class="cap-state" id="about-cap-state">MONOCHROME · HOVER TO DEVELOP</span>
                     </figcaption>
                 </figure>
@@ -2686,99 +2684,9 @@
             ];
 
             /* ==========================================
-               0.5. 往期专题项目完整数据库（融合进流光切片与瀑布流画廊）
+               0.5. 往期专题项目数据库（当前暂未公开项目已下线清空，本地备份见 feature/tram-201）
             ========================================== */
-            const editorialProjectsDatabase = [
-                {
-                    id: 'dalian-tram',
-                    code: '01',
-                    enTitle: 'Dalian Tram 201',
-                    cnTitle: '大连 201 路有轨电车',
-                    categoryLabel: 'COMMISSIONED FEATURE',
-                    client: 'FAREMAG',
-                    publication: 'FAREMAG',
-                    partner: 'THE LUXURY COLLECTION',
-                    location: '中国 · 大连',
-                    year: '2026.11',
-                    dateLabel: '2026 年 11 月',
-                    coverCaption: '封面 · 世纪街',
-                    teaser: '',
-                    essay: '',
-                    coverUrl: 'https://cllli.oss-cn-beijing.aliyuncs.com/img/new/project/FAREMAG/_L5A0001.jpg',
-                    rows: [
-                        {
-                            layout: 'asymmetric',
-                            roman: 'I',
-                            chapter: '东关街',
-                            plates: [
-                                { src: 'https://cllli.oss-cn-beijing.aliyuncs.com/img/new/project/FAREMAG/2L5A9610.jpg', caption: '晨雾进站' },
-                                { src: 'https://cllli.oss-cn-beijing.aliyuncs.com/img/new/project/FAREMAG/2L5A9618.jpg', caption: '启程驶离' }
-                            ]
-                        },
-                        {
-                            layout: 'solo',
-                            roman: 'II',
-                            chapter: '流动光影',
-                            plates: [
-                                { src: 'https://cllli.oss-cn-beijing.aliyuncs.com/img/new/project/FAREMAG/2L5A9907.jpg', caption: '车窗动态' }
-                            ]
-                        },
-                        {
-                            layout: 'triptych',
-                            roman: 'III',
-                            chapter: '木质与机械',
-                            plates: [
-                                { src: 'https://cllli.oss-cn-beijing.aliyuncs.com/img/new/project/FAREMAG/_L5A9882.jpg', caption: '操控与仪表' },
-                                { src: 'https://cllli.oss-cn-beijing.aliyuncs.com/img/new/project/FAREMAG/_L5A9873.jpg', caption: '建筑细节' },
-                                { src: 'https://cllli.oss-cn-beijing.aliyuncs.com/img/new/project/FAREMAG/2L5A0093.jpg', caption: '金色车窗' }
-                            ]
-                        },
-                        {
-                            layout: 'counterpoint',
-                            roman: 'IV',
-                            chapter: '车厢之内',
-                            plates: [
-                                { src: 'https://cllli.oss-cn-beijing.aliyuncs.com/img/new/project/FAREMAG/_L5A9810.jpg', caption: '车厢视角' },
-                                { src: 'https://cllli.oss-cn-beijing.aliyuncs.com/img/new/project/FAREMAG/_L5A9875.jpg', caption: '静谧内饰' }
-                            ]
-                        },
-                        {
-                            layout: 'solo',
-                            roman: 'V',
-                            chapter: '沿轨而行',
-                            plates: [
-                                { src: 'https://cllli.oss-cn-beijing.aliyuncs.com/img/new/project/FAREMAG/_L5A0009.jpg', caption: '海岸铁轨' }
-                            ]
-                        },
-                        {
-                            layout: 'counterpoint',
-                            roman: 'VI',
-                            chapter: '光影与行人',
-                            plates: [
-                                { src: 'https://cllli.oss-cn-beijing.aliyuncs.com/img/new/project/FAREMAG/_L5A0040.jpg', caption: '车厢穿行' },
-                                { src: 'https://cllli.oss-cn-beijing.aliyuncs.com/img/new/project/FAREMAG/2L5A0090.jpg', caption: '窗畔剪影' }
-                            ]
-                        },
-                        {
-                            layout: 'closing',
-                            roman: 'VII',
-                            chapter: '民主广场',
-                            plates: [
-                                { src: 'https://cllli.oss-cn-beijing.aliyuncs.com/img/new/project/FAREMAG/_L5A9866.jpg', caption: '车厢立面' },
-                                { src: 'https://cllli.oss-cn-beijing.aliyuncs.com/img/new/project/FAREMAG/_L5A9886.jpg', caption: '终点站视角' }
-                            ]
-                        },
-                        {
-                            layout: 'solo',
-                            roman: 'VIII',
-                            chapter: '尾声',
-                            plates: [
-                                { src: 'https://cllli.oss-cn-beijing.aliyuncs.com/img/new/project/FAREMAG/2L5A0102.jpg', caption: '终章' }
-                            ]
-                        }
-                    ]
-                }
-            ];
+            const editorialProjectsDatabase = [];
 
             function getEditorialAllImages(prj) {
                 const list = [{ src: prj.coverUrl, caption: `${prj.enTitle.toUpperCase()} · COVER` }];
@@ -2786,7 +2694,7 @@
                 return list;
             }
 
-            const SHOW_EDITORIAL_PROJECTS = true;
+            const SHOW_EDITORIAL_PROJECTS = false;
 
             const allFrames = [];
             // 将专题项目首图融合进流光切片与瀑布流画廊
