@@ -1949,13 +1949,12 @@
 
             .about-monograph { padding: 98px 5vw 64px; gap: 40px; }
             .about-cinema-frame { aspect-ratio: 3 / 4; }
-            .about-depth-typo { --horizon-from-bottom: 26.83%; }
-            .about-sky-word, .about-water-word { font-size: clamp(44px, 13vw, 66px); gap: 0.12em; }
-            .about-cinema-frame:hover .sky-char,
-            .about-cinema-frame.is-developed .sky-char,
-            .about-cinema-frame:hover .water-char,
-            .about-cinema-frame.is-developed .water-char { transform: translate3d(calc(var(--spread, 0) * 4px), calc(-4% + 3px), 0) scaleY(1); }
-            .cap-ratio-pc { display: none; }
+            .about-depth-typo,
+            .about-layer-bg-neg,
+            .about-layer-subject-neg,
+            .about-aperture-flash,
+            .about-aperture-shutter,
+            .about-plate-caption { display: none; }
             .about-editorial-grid { grid-template-columns: 1fr; gap: 36px; }
             .about-left-col { gap: 28px; }
             .about-cred-row { grid-template-columns: 32px 1fr; gap: 12px; padding: 16px 0; }
@@ -2220,7 +2219,7 @@
                         <div class="about-aperture-shutter" aria-hidden="true"></div>
                     </div>
                     <figcaption class="about-plate-caption">
-                        <span><span class="cap-ratio-pc">2.45:1 · </span>SILVER GELATIN</span>
+                        <span>2.45:1 · SILVER GELATIN</span>
                         <span class="cap-state" id="about-cap-state">MONOCHROME · HOVER TO DEVELOP</span>
                     </figcaption>
                 </figure>
@@ -2475,7 +2474,7 @@
 
             // 仅在倒影显影期间以低开销 24fps 轻柔驱动海浪噪波起伏，移开即刻停眠（零闲置耗电）
             function stepWaterRipple(now) {
-                if (!aboutWaterTurb || (!isHoveringFrame && !isDevelopLocked)) {
+                if (isMobileView() || !aboutWaterTurb || (!isHoveringFrame && !isDevelopLocked)) {
                     waterWaveRafId = null;
                     return;
                 }
@@ -2492,7 +2491,7 @@
             function syncWaterWaveLoop() {
                 const aboutEl = document.getElementById('about');
                 const visible = Boolean(aboutEl && aboutEl.style.display !== 'none');
-                if (visible && (isHoveringFrame || isDevelopLocked) && aboutWaterTurb) {
+                if (!isMobileView() && visible && (isHoveringFrame || isDevelopLocked) && aboutWaterTurb) {
                     if (!waterWaveRafId) waterWaveRafId = requestAnimationFrame(stepWaterRipple);
                 } else if (waterWaveRafId) {
                     cancelAnimationFrame(waterWaveRafId);
@@ -2524,6 +2523,7 @@
                     });
                 } else {
                     aboutCinemaFrame.addEventListener('click', () => {
+                        if (isMobileView()) return;
                         isDevelopLocked = !isDevelopLocked;
                         aboutCinemaFrame.classList.toggle('is-developed', isDevelopLocked);
                         syncCapState();
@@ -3347,6 +3347,7 @@
             });
 
             window.addEventListener('resize', () => {
+                syncWaterWaveLoop();
                 if (isMobileView()) {
                     if (!gridRenderedOnce) renderContactGrid(currentSeriesFilter);
                 } else {
